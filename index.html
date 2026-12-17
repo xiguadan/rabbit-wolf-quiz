@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>兔系还是狼系？</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="dual-wash" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <header class="top-nav">
+      <button class="brand-link" id="btnBrandHome" type="button" aria-label="返回首页">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="dot-rabbit"></span>
+          <span class="dot-wolf"></span>
+        </span>
+        <span class="brand-text">兔系 / 狼系</span>
+      </button>
+      <button class="nav-pill" id="btnHeaderGallery" type="button">全部图鉴</button>
+    </header>
+
+    <main class="stage">
+      <!-- ==================== 1. 首页 ==================== -->
+      <section class="screen screen-landing active" id="screenLanding" aria-label="首页">
+        <div class="hero-split">
+          <div class="hero-copy">
+            <h1 class="hero-title">
+              你是温柔的<span class="mark-rabbit">兔系</span>，<br />
+              还是清醒的<span class="mark-wolf">狼系</span>？
+            </h1>
+            <p class="hero-desc">
+              10 道日常相处情境，测出你的兔狼成分比例与专属相处手册。
+            </p>
+            <div class="cta-row">
+              <button class="btn-ink" id="btnStart" type="button">
+                <span>开始测试</span>
+                <span class="arrow">→</span>
+              </button>
+              <button class="btn-ghost" id="btnLandingGallery" type="button">查看 6 种图鉴</button>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <img class="hero-img" src="./assets/hero-duo.jpg" alt="兔系与狼系水彩插画" />
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. 答题页 ==================== -->
+      <section class="screen screen-quiz" id="screenQuiz" aria-label="答题页面">
+        <div class="quiz-wrap">
+          <div class="quiz-head">
+            <button class="btn-back" id="btnPrev" type="button">← 上一题</button>
+            <span class="quiz-tag" id="qTag">01 / 陌生聚会</span>
+            <span class="quiz-count"><strong id="qCurrent">01</strong> / <span id="qTotal">10</span></span>
+          </div>
+
+          <div class="progress-rail" aria-label="答题进度">
+            <div class="rail-track">
+              <div class="rail-fill" id="progressFill"></div>
+            </div>
+          </div>
+
+          <article class="quiz-card" id="quizCard">
+            <h2 class="question-title" id="qScene"></h2>
+            <div class="options-grid" id="optionsList" role="radiogroup" aria-label="选项"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== 3. 计算过渡页 ==================== -->
+      <section class="screen screen-loading" id="screenLoading" aria-label="正在计算结果">
+        <div class="loading-inner">
+          <div class="dual-loader" aria-hidden="true">
+            <span class="loader-dot loader-rabbit"></span>
+            <span class="loader-dot loader-wolf"></span>
+          </div>
+          <p class="loading-title">正在生成你的兔狼图鉴…</p>
+        </div>
+      </section>
+
+      <!-- ==================== 4. 结果手册页 ==================== -->
+      <section class="screen screen-result" id="screenResult" aria-label="测试结果手册">
+        <div class="result-bar">
+          <button class="btn-back" id="btnRetakeTop" type="button">↻ 重测</button>
+          <span class="result-bar-label">相处手册</span>
+          <button class="btn-back" id="btnOpenGallery" type="button">全部图鉴</button>
+        </div>
+
+        <article class="result-hero-card">
+          <div class="result-hero-layout">
+            <div class="portrait-box">
+              <div class="arch-sprite result-sprite" id="resSprite" aria-hidden="true"></div>
+            </div>
+
+            <div class="result-identity">
+              <span class="result-badge" id="resBadge">高纯度兔系</span>
+              <h1 class="result-name" id="resName">垂耳奶兔</h1>
+              <p class="result-tagline" id="resTagline"></p>
+              <div class="kw-list" id="resKeywords"></div>
+            </div>
+          </div>
+
+          <div class="ratio-panel">
+            <div class="ratio-labels">
+              <span class="ratio-rabbit">兔系 <strong id="resRabbitPct">65%</strong></span>
+              <span class="ratio-wolf"><strong id="resWolfPct">35%</strong> 狼系</span>
+            </div>
+            <div class="ratio-bar">
+              <div class="ratio-fill-rabbit" id="ratioFillRabbit" style="width: 65%;"></div>
+              <div class="ratio-fill-wolf" id="ratioFillWolf" style="width: 35%;"></div>
+            </div>
+          </div>
+
+          <p class="result-story" id="resStory"></p>
+        </article>
+
+        <div class="handbook-grid">
+          <section class="card-block card-full">
+            <div class="block-head">
+              <span class="block-num">01</span>
+              <h3>四维相处倾向</h3>
+            </div>
+            <div class="dims-list" id="resDimensions"></div>
+          </section>
+
+          <section class="card-block">
+            <div class="block-head">
+              <span class="block-num">02</span>
+              <h3>相处优势</h3>
+            </div>
+            <ul class="clean-list" id="resStrengths"></ul>
+          </section>
+
+          <section class="card-block card-drain">
+            <div class="block-head">
+              <span class="block-num">03</span>
+              <h3>容易消耗的地方</h3>
+            </div>
+            <ul class="clean-list" id="resDrains"></ul>
+          </section>
+
+          <section class="card-block">
+            <div class="block-head">
+              <span class="block-num">04</span>
+              <h3>需要的照顾</h3>
+            </div>
+            <ul class="clean-list" id="resCareNeeded"></ul>
+          </section>
+
+          <section class="card-block">
+            <div class="block-head">
+              <span class="block-num">05</span>
+              <h3>适合的陪伴</h3>
+            </div>
+            <div class="companions-list" id="resCompanions"></div>
+          </section>
+
+          <section class="card-block card-full card-tip">
+            <span class="tip-label">今日小建议</span>
+            <p class="tip-text" id="resTip"></p>
+          </section>
+        </div>
+
+        <div class="result-footer-actions">
+          <button class="btn-ink btn-full" id="btnSaveCard" type="button">
+            <span>保存高清结果卡</span>
+            <span class="arrow">↓</span>
+          </button>
+          <button class="btn-ghost btn-full" id="btnRetakeBottom" type="button">重新测一次</button>
+        </div>
+
+        <p class="disclaimer">趣味自我探索参考，非专业心理诊断</p>
+      </section>
+    </main>
+  </div>
+
+  <!-- 弹窗：保存结果卡 -->
+  <div class="modal-mask" id="cardModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="保存结果卡">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3>专属结果卡</h3>
+        <button class="modal-x" id="btnCloseCardModal" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="poster-box">
+        <img id="posterImg" alt="兔系还是狼系测试结果卡" />
+      </div>
+      <button class="btn-ink btn-full" id="btnDownloadPoster" type="button">下载图片 (PNG)</button>
+    </div>
+  </div>
+
+  <!-- 弹窗：6档图鉴 -->
+  <div class="modal-mask" id="galleryModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="6档兔狼图鉴">
+    <div class="modal-box modal-box-wide">
+      <div class="modal-top">
+        <h3>6 档兔狼图鉴</h3>
+        <button class="modal-x" id="btnCloseGalleryModal" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
